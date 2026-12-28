@@ -15,7 +15,8 @@
    ((eq system-type 'windows-nt) "Consolas-13")
    ((eq system-type 'gnu/linux) "Iosevka-20")))
 
-(add-to-list 'default-frame-alist `(font . ,(rc/get-default-font)))
+(when (rc/get-default-font)
+  (add-to-list 'default-frame-alist `(font . ,(rc/get-default-font))))
 
 (tool-bar-mode 0)
 (menu-bar-mode 0)

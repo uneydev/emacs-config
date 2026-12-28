@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
-# Installs this Emacs config on Linux. Existing files are moved to a backup folder.
+# Installs this Emacs config on Linux and macOS. Existing files are moved to a backup folder.
 set -eu
 
 # Install Emacs and Git with the package manager if they are missing.
 missing=""
-command -v emacs >/dev/null 2>&1 || missing="emacs"
+command -v emacs >/dev/null 2>&1 || [ -d /Applications/Emacs.app ] || missing="emacs"
 command -v git >/dev/null 2>&1 || missing="$missing git"
 
 if [ -n "$missing" ]; then
@@ -12,7 +12,20 @@ if [ -n "$missing" ]; then
     [ "$(id -u)" -eq 0 ] || sudo="sudo"
     echo "Installing:" $missing
     # $missing is split into separate package names on purpose.
-    if command -v apt-get >/dev/null 2>&1; then
+    if [ "$(uname -s)" = "Darwin" ]; then
+        # macOS uses Homebrew, which must not run with sudo.
+        if ! command -v brew >/dev/null 2>&1; then
+            echo "Homebrew not found. Install it from https://brew.sh and run this script again." >&2
+            exit 1
+        fi
+        for package in $missing; do
+            if [ "$package" = "emacs" ]; then
+                brew install --cask emacs-app
+            else
+                brew install "$package"
+            fi
+        done
+    elif command -v apt-get >/dev/null 2>&1; then
         $sudo apt-get update
         $sudo apt-get install $missing
     elif command -v dnf >/dev/null 2>&1; then

@@ -1,6 +1,6 @@
 # Emacs config
 
-An Emacs configuration with the dark **gruber-darker** theme, for Windows and Linux.
+An Emacs configuration with the dark **gruber-darker** theme, for Windows, Linux and macOS.
 
 This config is inspired by [Tsoding](https://github.com/rexim/dotfiles).
 
@@ -11,7 +11,7 @@ This config is inspired by [Tsoding](https://github.com/rexim/dotfiles).
 - An internet connection for the first start (packages are downloaded from GNU ELPA, NonGNU ELPA and MELPA)
 - Linux only: the [Iosevka](https://github.com/be5invis/Iosevka) font. Windows uses Consolas, which is already installed.
 
-The Linux installation has not been tested on a real Linux system yet.
+The Linux and macOS installations have not been tested on real Linux or macOS systems yet.
 
 ## Install on Windows
 
@@ -48,6 +48,19 @@ sh emacs-config/install.sh
 
 The files go to your home directory.
 
+## Install on macOS
+
+You need [Homebrew](https://brew.sh). The installer installs Emacs and Git with it if they are missing.
+
+Clone the repository (macOS may first offer to install its command line tools, which include Git) and run the installer:
+
+```bash
+git clone https://github.com/uneydev/emacs-config.git
+sh emacs-config/install.sh
+```
+
+The files go to your home directory. The config sets no font on macOS, so Emacs uses its default.
+
 ## What gets installed
 
 | Path | Content |
@@ -67,7 +80,7 @@ To update later, run `git pull` inside the repository and run the installer agai
 | Notation | Meaning |
 |---|---|
 | `C` | Ctrl |
-| `M` | Meta, which is the Alt key |
+| `M` | Meta, which is the Alt key (Option on macOS) |
 | `S` | Shift |
 | `C-x C-s` | hold Ctrl, press `x`, then `s` |
 | `C-x b` | press Ctrl+`x`, release Ctrl, press `b` |
