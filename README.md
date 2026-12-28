@@ -15,17 +15,15 @@ The Linux installation has not been tested on a real Linux system yet.
 
 ## Install on Windows
 
-Install Emacs and Git:
+The installer installs the latest Emacs and Git with `winget` if they are missing.
 
-```powershell
-winget install GNU.Emacs
-```
+To clone the repository you need Git. If you do not have it yet, run this and open a new terminal:
 
 ```powershell
 winget install Git.Git
 ```
 
-Open a new terminal, clone the repository and run the installer:
+Clone the repository and run the installer:
 
 ```powershell
 git clone https://github.com/uneydev/emacs-config.git
@@ -35,19 +33,13 @@ git clone https://github.com/uneydev/emacs-config.git
 powershell -ExecutionPolicy Bypass -File .\emacs-config\install.ps1
 ```
 
-The files go to `%APPDATA%`, or to `%HOME%` if that variable is set.
+The files go to `%APPDATA%`, or to `%HOME%` if that variable is set. An existing Emacs is not upgraded.
 
 ## Install on Linux
 
-Install Emacs and Git with your package manager:
+The installer installs Emacs and Git with `apt-get`, `dnf` or `pacman` if they are missing. You get the version your distribution ships, which may be older than the latest release.
 
-```bash
-sudo apt install emacs git      # Debian, Ubuntu, Mint
-sudo dnf install emacs git      # Fedora
-sudo pacman -S emacs git        # Arch
-```
-
-Clone the repository and run the installer:
+Clone the repository (install Git first if `git` is not found) and run the installer:
 
 ```bash
 git clone https://github.com/uneydev/emacs-config.git
