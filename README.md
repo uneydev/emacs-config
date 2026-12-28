@@ -2,6 +2,8 @@
 
 An Emacs configuration with the dark **gruber-darker** theme, for Windows and Linux.
 
+This config is inspired by [Tsoding](https://github.com/rexim/dotfiles).
+
 ## Requirements
 
 - Emacs (tested with 31.1 on Windows)
